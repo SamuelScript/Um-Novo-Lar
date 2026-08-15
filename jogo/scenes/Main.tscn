@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://c4228c38nbp41"]
+
+[ext_resource type="PackedScene" uid="uid://clclwex6x8yjh" path="res://scenes/world/World.tscn" id="1_elqb8"]
+
+[node name="Main" type="Node2D" unique_id=391582639]
+
+[node name="World" parent="." unique_id=1568017328 instance=ExtResource("1_elqb8")]
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1363587318]

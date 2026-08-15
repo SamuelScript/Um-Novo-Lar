@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://clclwex6x8yjh"]
+
+[ext_resource type="Script" uid="uid://c2mug3gmv8cqt" path="res://scripts/world.gd" id="1_5qbjp"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qjesc"]
+size = Vector2(40, 40)
+
+[node name="World" type="Node2D" unique_id=1568017328 node_paths=PackedStringArray("tilemap_node")]
+script = ExtResource("1_5qbjp")
+tilemap_node = NodePath("TileMapLayer")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=257490700]
+
+[node name="Area2D" type="Area2D" parent="TileMapLayer" unique_id=1839932539]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TileMapLayer/Area2D" unique_id=17816309]
+position = Vector2(50, 50)
+shape = SubResource("RectangleShape2D_qjesc")
