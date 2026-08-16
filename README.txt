@@ -7,10 +7,12 @@ Este projeto foi pensado para um processo pessoal de desenvolvimento e aprendiza
 ## Status
 
 ✔ Sprint 0 - Protótipo inicial
+✔ Sprint 1 - World element and exploration
+
 
 **Versão atual:**
 
-`0.1.0`
+`0.2.0`
 
 ## Tecnologias
 

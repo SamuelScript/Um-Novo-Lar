@@ -1,0 +1,46 @@
+[gd_resource type="TileSet" format=3 uid="uid://bc8ulndnulpx"]
+
+[ext_resource type="Texture2D" uid="uid://cqibgd1v6v4qj" path="res://assets/sprites/simple_dirt.png" id="1_bqygc"]
+[ext_resource type="Texture2D" uid="uid://ckpcnksetf2jn" path="res://assets/sprites/simple_grass.png" id="2_gwfv7"]
+[ext_resource type="Texture2D" uid="uid://cvivfhofje78r" path="res://assets/sprites/simple_sand.png" id="3_wifag"]
+[ext_resource type="Texture2D" uid="uid://8s52h640v1y6" path="res://assets/sprites/simple_water.png" id="4_madk2"]
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_s81a8"]
+texture = ExtResource("1_bqygc")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_2y8d7"]
+texture = ExtResource("2_gwfv7")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8o0sr"]
+texture = ExtResource("3_wifag")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_7btn7"]
+texture = ExtResource("4_madk2")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+1:0/0 = 0
+0:1/0 = 0
+1:1/0 = 0
+
+[resource]
+tile_size = Vector2i(32, 32)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_s81a8")
+sources/1 = SubResource("TileSetAtlasSource_2y8d7")
+sources/2 = SubResource("TileSetAtlasSource_8o0sr")
+sources/3 = SubResource("TileSetAtlasSource_7btn7")
