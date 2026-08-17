@@ -1,9 +1,33 @@
 [gd_scene format=3 uid="uid://c4228c38nbp41"]
 
+[ext_resource type="Script" uid="uid://dnffybfqbfc7u" path="res://scripts/main.gd" id="1_0bbpv"]
 [ext_resource type="PackedScene" uid="uid://clclwex6x8yjh" path="res://scenes/world/World.tscn" id="1_elqb8"]
+[ext_resource type="Script" uid="uid://cul4rr0isivdk" path="res://scripts/hud.gd" id="3_rarhs"]
+[ext_resource type="PackedScene" uid="uid://cxs42qhjb604a" path="res://scenes/systems/inventory.tscn" id="4_rarhs"]
 
 [node name="Main" type="Node2D" unique_id=391582639]
+script = ExtResource("1_0bbpv")
 
-[node name="World" parent="." unique_id=1568017328 instance=ExtResource("1_elqb8")]
+[node name="World" parent="." unique_id=1568017328 node_paths=PackedStringArray("hud") instance=ExtResource("1_elqb8")]
+hud = NodePath("../HUD")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1363587318]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1363587318 node_paths=PackedStringArray("ui", "inventory_ui")]
+script = ExtResource("3_rarhs")
+ui = NodePath("CenterContainer")
+inventory_ui = NodePath("CenterContainer/TabContainer/Inventory")
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD" unique_id=717558892]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TabContainer" type="TabContainer" parent="HUD/CenterContainer" unique_id=1983590243]
+custom_minimum_size = Vector2(320, 180)
+layout_mode = 2
+current_tab = 0
+
+[node name="Inventory" parent="HUD/CenterContainer/TabContainer" unique_id=130035103 instance=ExtResource("4_rarhs")]
+layout_mode = 2

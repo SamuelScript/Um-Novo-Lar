@@ -8,11 +8,12 @@ Este projeto foi pensado para um processo pessoal de desenvolvimento e aprendiza
 
 ✔ Sprint 0 - Protótipo inicial
 ✔ Sprint 1 - World element and exploration
+✔ Sprint 2 - Resource and Inventory
 
 
 **Versão atual:**
 
-`0.2.0`
+`0.3.0`
 
 ## Tecnologias
 

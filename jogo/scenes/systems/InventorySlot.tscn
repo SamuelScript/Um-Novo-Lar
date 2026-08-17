@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cn17s3nrnu011"]
+
+[ext_resource type="Script" uid="uid://b6gnbfkhv1beo" path="res://scripts/systems/inventory_slot.gd" id="1_2yq4h"]
+
+[node name="InventorySlot" type="Label" unique_id=241316322]
+script = ExtResource("1_2yq4h")
