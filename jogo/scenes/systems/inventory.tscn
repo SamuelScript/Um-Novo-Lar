@@ -1,14 +1,20 @@
 [gd_scene format=3 uid="uid://cxs42qhjb604a"]
 
 [ext_resource type="Script" uid="uid://o7wawauhowow" path="res://scripts/systems/inventory.gd" id="1_p0jaf"]
+[ext_resource type="Texture2D" uid="uid://pvn8amfjdqrk" path="res://assets/ui_slot_inventory.png" id="2_mqhhn"]
 
-[node name="Inventory" type="HBoxContainer" unique_id=130035103 node_paths=PackedStringArray("inventory_list")]
+[node name="Inventory" type="HBoxContainer" unique_id=130035103 node_paths=PackedStringArray("item_selected_sprite", "item_name", "item_slots_equipable", "item_description", "inventory_list")]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
 script = ExtResource("1_p0jaf")
+item_selected_sprite = NodePath("VBoxContainer/TextureRect")
+item_name = NodePath("VBoxContainer/ItemName")
+item_slots_equipable = NodePath("VBoxContainer/SlotsEquipable")
+item_description = NodePath("VBoxContainer/Description")
 inventory_list = NodePath("ScrollContainer/VBoxContainer")
 metadata/_tab_index = 0
 
@@ -26,3 +32,26 @@ size_flags_vertical = 3
 custom_minimum_size = Vector2(160, 0)
 layout_mode = 2
 size_flags_horizontal = 3
+alignment = 1
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=2002349973]
+custom_minimum_size = Vector2(32, 32)
+layout_mode = 2
+texture = ExtResource("2_mqhhn")
+stretch_mode = 5
+
+[node name="ItemName" type="Label" parent="VBoxContainer" unique_id=1336597198]
+layout_mode = 2
+
+[node name="SlotsEquipable" type="OptionButton" parent="VBoxContainer" unique_id=476671881]
+layout_mode = 2
+
+[node name="Description" type="RichTextLabel" parent="VBoxContainer" unique_id=1626490281]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_font_sizes/normal_font_size = 8
+text = "Nome:
+Slot Equipável:
+Desc:"
+
+[connection signal="item_selected" from="VBoxContainer/SlotsEquipable" to="." method="_on_slots_equipable_item_selected"]

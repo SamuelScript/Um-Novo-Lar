@@ -1,5 +1,21 @@
 class_name DropRelations extends Node
 
+const RELATIONS : Dictionary = {
+	BlockDictionary.TREE : {
+		'drops' : [{
+			'item':ItemDictionary.WOOD,
+			'min':1,
+			'max':3
+		}]
+	},
+	BlockDictionary.CAMPFIRE : {
+		'drops' : [{
+			'item':ItemDictionary.CAMPFiRE,
+			'min':1,
+			'max':0
+		}]
+	}
+}
 const TREE_DROP : Dictionary = {
 	'source' : BlockDictionary.TREE,
 	'drops' : [{
@@ -23,4 +39,12 @@ const PINEAPPLE_DROP : Dictionary = {
 		'min':1,
 		'max':0
 		}]
+}
+const CAMPFIRE : Dictionary = {
+	'source': BlockDictionary.CAMPFIRE,
+	'drops':[{
+		'item':ItemDictionary.CAMPFiRE,
+		'min':1,
+		'max':0
+	}]
 }

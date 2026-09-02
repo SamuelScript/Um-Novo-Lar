@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bunj55ugqcmjj"]
+
+[ext_resource type="Script" uid="uid://vphc2su8b5hu" path="res://scripts/systems/work_tab.gd" id="1_dy538"]
+
+[node name="WorkTab" type="VBoxContainer" unique_id=1975644422 node_paths=PackedStringArray("confirm_craft", "craft_options", "item_to_craft_info")]
+custom_minimum_size = Vector2(160, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+script = ExtResource("1_dy538")
+confirm_craft = NodePath("CenterContainer/HBoxContainer/Button")
+craft_options = NodePath("CenterContainer/HBoxContainer/OptionButton")
+item_to_craft_info = NodePath("RichTextLabel")
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1144012819]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="CenterContainer" unique_id=2078870854]
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="CenterContainer/HBoxContainer" unique_id=1686932866]
+layout_mode = 2
+
+[node name="Button" type="Button" parent="CenterContainer/HBoxContainer" unique_id=50639651]
+layout_mode = 2
+text = "craft"
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=1101533650]
+layout_mode = 2
+size_flags_vertical = 3
+text = "asdsa"
+
+[connection signal="item_selected" from="CenterContainer/HBoxContainer/OptionButton" to="." method="_on_option_button_item_selected"]
+[connection signal="button_up" from="CenterContainer/HBoxContainer/Button" to="." method="_on_button_button_up"]

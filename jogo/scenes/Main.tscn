@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://clclwex6x8yjh" path="res://scenes/world/World.tscn" id="1_elqb8"]
 [ext_resource type="Script" uid="uid://cul4rr0isivdk" path="res://scripts/hud.gd" id="3_rarhs"]
 [ext_resource type="PackedScene" uid="uid://cxs42qhjb604a" path="res://scenes/systems/inventory.tscn" id="4_rarhs"]
+[ext_resource type="PackedScene" uid="uid://bunj55ugqcmjj" path="res://scenes/systems/work_tab.tscn" id="5_vcsgt"]
 
 [node name="Main" type="Node2D" unique_id=391582639]
 script = ExtResource("1_0bbpv")
@@ -11,10 +12,12 @@ script = ExtResource("1_0bbpv")
 [node name="World" parent="." unique_id=1568017328 node_paths=PackedStringArray("hud") instance=ExtResource("1_elqb8")]
 hud = NodePath("../HUD")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1363587318 node_paths=PackedStringArray("ui", "inventory_ui")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1363587318 node_paths=PackedStringArray("ui", "tabs", "inventory_ui", "workcraft")]
 script = ExtResource("3_rarhs")
 ui = NodePath("CenterContainer")
-inventory_ui = NodePath("CenterContainer/TabContainer/Inventory")
+tabs = NodePath("CenterContainer/TabContainer")
+inventory_ui = NodePath("CenterContainer/TabContainer/Inventory/Inventory")
+workcraft = NodePath("CenterContainer/TabContainer/WorkCraft/WorkTab")
 
 [node name="CenterContainer" type="CenterContainer" parent="HUD" unique_id=717558892]
 visible = false
@@ -23,11 +26,37 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="TabContainer" type="TabContainer" parent="HUD/CenterContainer" unique_id=1983590243]
 custom_minimum_size = Vector2(320, 180)
 layout_mode = 2
 current_tab = 0
 
-[node name="Inventory" parent="HUD/CenterContainer/TabContainer" unique_id=130035103 instance=ExtResource("4_rarhs")]
+[node name="Inventory" type="MarginContainer" parent="HUD/CenterContainer/TabContainer" unique_id=1027336407]
 layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+metadata/_tab_index = 0
+
+[node name="Inventory" parent="HUD/CenterContainer/TabContainer/Inventory" unique_id=130035103 instance=ExtResource("4_rarhs")]
+custom_minimum_size = Vector2(324, 0)
+layout_mode = 2
+
+[node name="WorkCraft" type="MarginContainer" parent="HUD/CenterContainer/TabContainer" unique_id=1156117180]
+visible = false
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+metadata/_tab_index = 1
+
+[node name="WorkTab" parent="HUD/CenterContainer/TabContainer/WorkCraft" unique_id=1949380908 instance=ExtResource("5_vcsgt")]
+custom_minimum_size = Vector2(324, 0)
+layout_mode = 2
+
+[connection signal="tab_changed" from="HUD/CenterContainer/TabContainer" to="HUD" method="_on_tab_container_tab_changed"]

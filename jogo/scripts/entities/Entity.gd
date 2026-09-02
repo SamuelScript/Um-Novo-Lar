@@ -5,14 +5,17 @@ const HUMAN_IDLE_SPRITE = preload("res://assets/sprites/human.png")
 
 @export var status_component : Status
 @export var control_component : CharacterControl
+@export var inventory_component : InventorySystem
 @export var ray_cast : RayCast2D
 
-var iventario : Array
+
+
 var last_dir : Vector2 = Vector2.ZERO
 var dir
 
 func _ready() -> void:
 	control_component.hitted_on.connect(_on_target_hitted)
+	control_component.placed_on.connect(_on_place_block)
 	status_component.status_full.connect(_on_status_full)
 	status_component.status_zero.connect(_on_status_zero)
 
@@ -58,13 +61,25 @@ func _on_target_hitted():
 	if target_hitted.has_method("apply_hit"):
 		target_hitted.apply_hit(get_damage())
 
+func _on_place_block():
+	var block_item = inventory_component.get_item_to_place_on_world()
+	var target_position = self.position
+	target_position.x += ray_cast.target_position.x
+	target_position.y += ray_cast.target_position.y
+	var block_ref = PlaceableRelations.RELATIONS[block_item.ref].placeable
+	var block = Block.create_block(block_ref,target_position,DropRelations.RELATIONS[block_ref])
+	get_parent().add_child(block)
+
 #TODO: fazer iventário para receber e exibir itens
 func store_item(item:Item):
-	iventario.push_back(item)
+	inventory_component.store_item(item)
 
 func get_damage():
 	var dmg = randi()%status_component.get_status_max(Status.DANO_FISICO) + status_component.get_status_current(Status.DANO_FISICO)
-	return dmg
+	var tool = inventory_component.get_item_equiped_on(InventorySystem.EQUIP_SLOTS.HAND_L)
+	if tool == null:
+		return dmg
+	return dmg + tool.get_damage()
 
 func get_direction():
 	if dir.x != 0:
@@ -75,3 +90,9 @@ func get_direction():
 
 func get_controler_node():
 	return control_component
+
+func get_inventario_node():
+	return inventory_component
+
+func get_inventario():
+	return inventory_component.get_inventory()

@@ -23,10 +23,20 @@ func _on_body_entered(body: Node2D) -> void:
 		self.get_node("CollisionShape2D").set_deferred("disabled",true)
 		body.store_item(self)
 
+func set_quantity(qtd):
+	metadados.quantity = qtd
+
 func get_nome():
 	return ref.nome
 
-func set_quantity(qtd):
-	metadados.quantity = qtd
 func get_quantity():
 	return metadados.quantity
+
+func get_equipable_type():
+	return ref.equipable
+
+func get_damage():
+	return ref.status.damage
+
+func add_quantity(qtd):
+	metadados.quantity += qtd

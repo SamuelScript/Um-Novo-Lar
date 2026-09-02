@@ -3,14 +3,16 @@
 [ext_resource type="Script" uid="uid://5rhwbk7jg7ia" path="res://scripts/entities/Entity.gd" id="1_3wvkl"]
 [ext_resource type="Script" uid="uid://psm467fg4wug" path="res://scripts/components/StatusComponent.gd" id="2_ows4w"]
 [ext_resource type="Script" uid="uid://bwiv2ge5tg4wx" path="res://scripts/components/CharacterControl.gd" id="3_4h6cm"]
+[ext_resource type="Script" uid="uid://cx10m2p4ca5rv" path="res://scripts/components/inventoryComponent.gd" id="4_bp0kn"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_84k7j"]
 size = Vector2(16, 16)
 
-[node name="Entity" type="CharacterBody2D" unique_id=1659023463 node_paths=PackedStringArray("status_component", "control_component", "ray_cast")]
+[node name="Entity" type="CharacterBody2D" unique_id=1659023463 node_paths=PackedStringArray("status_component", "control_component", "inventory_component", "ray_cast")]
 script = ExtResource("1_3wvkl")
 status_component = NodePath("Components/StatusComponent")
 control_component = NodePath("Components/CharacterControlComponent")
+inventory_component = NodePath("Components/InventoryComponent")
 ray_cast = NodePath("RayCast2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1635410844]
@@ -25,6 +27,9 @@ script = ExtResource("2_ows4w")
 
 [node name="CharacterControlComponent" type="Node" parent="Components" unique_id=1439563166]
 script = ExtResource("3_4h6cm")
+
+[node name="InventoryComponent" type="Node" parent="Components" unique_id=332627745]
+script = ExtResource("4_bp0kn")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=429452454]
 target_position = Vector2(0, 0)

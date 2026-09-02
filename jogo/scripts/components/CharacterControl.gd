@@ -1,7 +1,8 @@
 class_name CharacterControl extends Node
 
 signal hitted_on()
-signal inventory_ui(inventory)
+signal placed_on()
+signal open_ui()
 
 func get_dir():
 	var dir = Input.get_vector("left","right","up","down")
@@ -10,8 +11,10 @@ func get_dir():
 func get_action():
 	if Input.is_action_just_pressed("hit") :
 		hitted_on.emit()
+	if Input.is_action_just_pressed("place") :
+		placed_on.emit()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:
 		if Input.is_action_just_pressed("open_ui"):
-			inventory_ui.emit(get_parent().get_parent().iventario)
+			open_ui.emit()

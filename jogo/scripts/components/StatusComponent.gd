@@ -23,7 +23,10 @@ func get_status_max(stts):
 	return status[stts][1]
 
 func set_status(stts,value):
-	status[stts] = value
+	status[stts][0] = value
+
+func recover_status_full(stts):
+	status[stts][0] = status[stts][1]
 
 func change_status(stts,value):
 	if stts == Status.ATRIBUTOS:

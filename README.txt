@@ -9,15 +9,15 @@ Este projeto foi pensado para um processo pessoal de desenvolvimento e aprendiza
 ✔ Sprint 0 - Protótipo inicial
 ✔ Sprint 1 - World element and exploration
 ✔ Sprint 2 - Resource and Inventory
-
+✔ Sprint 3 - Craft
 
 **Versão atual:**
 
-`0.3.0`
+`0.4.0`
 
 ## Tecnologias
 
-* Godot 4.6.3 stable (inicialmente na 4.5)
+* Godot 4.7.1 stable (inicialmente na 4.5)
 * GDScript
 * Git/GitHub
 * GIMP
