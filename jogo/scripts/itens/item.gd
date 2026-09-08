@@ -23,6 +23,9 @@ func _on_body_entered(body: Node2D) -> void:
 		self.get_node("CollisionShape2D").set_deferred("disabled",true)
 		body.store_item(self)
 
+func is_placeable():
+	return PlaceableRelations.RELATIONS.keys().has(ref)
+
 func set_quantity(qtd):
 	metadados.quantity = qtd
 

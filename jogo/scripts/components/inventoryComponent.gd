@@ -1,5 +1,8 @@
 class_name InventorySystem extends Node
 
+signal equiped_placeable
+signal out_of_placeable
+
 enum EQUIP_SLOTS {HEAD,BODY,LEGS,FEET,HAND_L,HAND_R}
 const EQUIP_SLOTS_LABEL = {
 	EQUIP_SLOTS.HEAD : "Cabeça",
@@ -10,8 +13,8 @@ const EQUIP_SLOTS_LABEL = {
 	EQUIP_SLOTS.HAND_R : "Mão direita"
 }
 var iventario : Array
-var primary_hand : EQUIP_SLOTS = EQUIP_SLOTS.HAND_R
-var secundary_hand : EQUIP_SLOTS = EQUIP_SLOTS.HAND_L
+var primary_hand : EQUIP_SLOTS = EQUIP_SLOTS.HAND_L
+var secundary_hand : EQUIP_SLOTS = EQUIP_SLOTS.HAND_R
 var equiped_itens : Dictionary = {
 	EQUIP_SLOTS.HEAD:null,
 	EQUIP_SLOTS.BODY:null,
@@ -87,6 +90,8 @@ func find_item_equiped_slot(item_id):
 #TODO: criar sistema de equipar itens
 func equip_item(index,slot:EQUIP_SLOTS):
 	equiped_itens[slot] = index
+	if iventario[index].is_placeable() and slot == secundary_hand:
+		equiped_placeable.emit()
 
 func unequip_item(slot:EQUIP_SLOTS):
 	equiped_itens[slot] = null
@@ -139,8 +144,10 @@ func get_item_equiped_on(slot:EQUIP_SLOTS):
 	return iventario[equiped_itens[slot]]
 
 func get_item_to_place_on_world():
-	if equiped_itens[EQUIP_SLOTS.HAND_R] == null:
+	if equiped_itens[secundary_hand] == null:
 		return null
-	var item : Item = Item.create_item(iventario[equiped_itens[EQUIP_SLOTS.HAND_R]].ref)
-	unstore_item(equiped_itens[EQUIP_SLOTS.HAND_R],1)
+	var item : Item = Item.create_item(iventario[equiped_itens[secundary_hand]].ref)
+	unstore_item(equiped_itens[secundary_hand],1)
+	if equiped_itens[secundary_hand] == null:
+		out_of_placeable.emit()
 	return item

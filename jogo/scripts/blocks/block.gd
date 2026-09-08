@@ -24,6 +24,10 @@ static func create_block(block_ref,pos:Vector2=Vector2.ZERO,drop_ref=null):
 	block.ref.block = block_ref
 	block.ref.drop = drop_ref
 	block.position = pos
+	if block_ref.is_floor:
+		print("is_floor")
+		block.collision_layer = 2
+		block.z_index = 0
 	return block
 
 static func get_sprite_stage(stage:int,ref):

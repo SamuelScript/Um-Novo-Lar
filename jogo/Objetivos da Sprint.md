@@ -1,12 +1,14 @@
-* Criar o sistema de receitas.
-* Criar uma interface simples de craft.
-* Implementar algumas receitas básicas:
-* Machado
-* Picareta
-* Fogueira
-* Verificar os materiais necessários antes do craft.
-* Remover os materiais do inventário ao fabricar.
-* Adicionar o item fabricado ao inventário.
-* Permitir equipar/utilizar as ferramentas.
+* Mostrar uma prévia da estrutura antes de colocar.
+* Validar se a posição permite construção.
+* Criar primeiras estruturas:
+	
+	* Parede
+	* Piso
 
-Ainda não vamos implementar construção de estruturas.
+* Criar o sistema de estruturas construíveis.
+* Criar o modo de construção do jogador.
+
+* Consumir os recursos necessários ao construir.
+* Permitir remover estruturas construídas.
+
+Ainda não precisamos de construções complexas, portas, móveis ou sistemas de decoração.

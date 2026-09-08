@@ -44,5 +44,17 @@ const RECIPES : Array = [
 		'item_materials' : [
 			{'item':ItemDictionary.WOOD,'qtd':3}
 		]
+	},
+	{
+		'item_crafted' : ItemDictionary.FLOOR_WOODEN,
+		'item_materials' : [
+			{'item':ItemDictionary.WOOD,'qtd':2}
+		]
+	},
+	{
+		'item_crafted' : ItemDictionary.WALL_WOODEN,
+		'item_materials' : [
+			{'item':ItemDictionary.WOOD,'qtd':2}
+		]
 	}
 ]

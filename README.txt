@@ -10,10 +10,11 @@ Este projeto foi pensado para um processo pessoal de desenvolvimento e aprendiza
 ✔ Sprint 1 - World element and exploration
 ✔ Sprint 2 - Resource and Inventory
 ✔ Sprint 3 - Craft
+✔ Sprint 4 - Construção
 
 **Versão atual:**
 
-`0.4.0`
+`0.5.0`
 
 ## Tecnologias
 

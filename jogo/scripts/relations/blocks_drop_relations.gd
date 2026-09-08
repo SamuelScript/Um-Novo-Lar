@@ -14,6 +14,20 @@ const RELATIONS : Dictionary = {
 			'min':1,
 			'max':0
 		}]
+	},
+	BlockDictionary.FLOOR_WOODEN : {
+		'drops':[{
+			'item':ItemDictionary.FLOOR_WOODEN,
+			'min':1,
+			'max':0
+		}]
+	},
+	BlockDictionary.WALL_WOODEN : {
+		'drops':[{
+			'item':ItemDictionary.WALL_WOODEN,
+			'min':1,
+			'max':0
+		}]
 	}
 }
 const TREE_DROP : Dictionary = {
@@ -44,6 +58,14 @@ const CAMPFIRE : Dictionary = {
 	'source': BlockDictionary.CAMPFIRE,
 	'drops':[{
 		'item':ItemDictionary.CAMPFiRE,
+		'min':1,
+		'max':0
+	}]
+}
+const FLOOR_WOODEN : Dictionary = {
+	'source': BlockDictionary.FLOOR_WOODEN,
+	'drops':[{
+		'item':ItemDictionary.FLOOR_WOODEN,
 		'min':1,
 		'max':0
 	}]

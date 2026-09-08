@@ -4,16 +4,22 @@
 [ext_resource type="Script" uid="uid://psm467fg4wug" path="res://scripts/components/StatusComponent.gd" id="2_ows4w"]
 [ext_resource type="Script" uid="uid://bwiv2ge5tg4wx" path="res://scripts/components/CharacterControl.gd" id="3_4h6cm"]
 [ext_resource type="Script" uid="uid://cx10m2p4ca5rv" path="res://scripts/components/inventoryComponent.gd" id="4_bp0kn"]
+[ext_resource type="Script" uid="uid://cvawivkjyakjg" path="res://scripts/entities/previa_placeable.gd" id="5_tc2gy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_84k7j"]
 size = Vector2(16, 16)
 
-[node name="Entity" type="CharacterBody2D" unique_id=1659023463 node_paths=PackedStringArray("status_component", "control_component", "inventory_component", "ray_cast")]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_86cne"]
+size = Vector2(16, 16)
+
+[node name="Entity" type="CharacterBody2D" unique_id=1659023463 node_paths=PackedStringArray("status_component", "control_component", "inventory_component", "ray_cast", "previa_placeable", "on_targeted_effect")]
 script = ExtResource("1_3wvkl")
 status_component = NodePath("Components/StatusComponent")
 control_component = NodePath("Components/CharacterControlComponent")
 inventory_component = NodePath("Components/InventoryComponent")
 ray_cast = NodePath("RayCast2D")
+previa_placeable = NodePath("PreviaPlaceable")
+on_targeted_effect = NodePath("OnTargeting")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1635410844]
 
@@ -33,3 +39,59 @@ script = ExtResource("4_bp0kn")
 
 [node name="RayCast2D" type="RayCast2D" parent="." unique_id=429452454]
 target_position = Vector2(0, 0)
+
+[node name="PreviaPlaceable" type="Area2D" parent="." unique_id=1855998189 node_paths=PackedStringArray("texture_node", "effect_node")]
+visible = false
+script = ExtResource("5_tc2gy")
+texture_node = NodePath("Control/TextureRect")
+effect_node = NodePath("Control/ColorRect")
+
+[node name="Control" type="Control" parent="PreviaPlaceable" unique_id=322279285]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 16.0
+offset_bottom = 16.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, -8)
+
+[node name="TextureRect" type="TextureRect" parent="PreviaPlaceable/Control" unique_id=2042464887]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="PreviaPlaceable/Control" unique_id=452276609]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PreviaPlaceable" unique_id=938992010]
+shape = SubResource("RectangleShape2D_86cne")
+
+[node name="OnTargeting" type="Control" parent="." unique_id=1325737525]
+z_index = 2
+layout_mode = 3
+anchors_preset = 0
+offset_right = 16.0
+offset_bottom = 16.0
+offset_transform_enabled = true
+offset_transform_position = Vector2(-8, -8)
+
+[node name="ColorRect" type="ColorRect" parent="OnTargeting" unique_id=707522298]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(1, 1, 1, 0)
+
+[connection signal="area_entered" from="PreviaPlaceable" to="PreviaPlaceable" method="_on_area_entered"]
+[connection signal="area_exited" from="PreviaPlaceable" to="PreviaPlaceable" method="_on_area_exited"]
+[connection signal="body_entered" from="PreviaPlaceable" to="PreviaPlaceable" method="_on_body_entered"]
+[connection signal="body_exited" from="PreviaPlaceable" to="PreviaPlaceable" method="_on_body_exited"]

@@ -62,3 +62,15 @@ const CAMPFiRE = {
 	'equipable': SLOTS_EQUIPABLE.HANDS,
 	'status':{'damage':1}
 }
+const FLOOR_WOODEN = {
+	'nome':"Piso de madeira",
+	'sprite_src':preload("res://assets/sprites/wooden_floor.png"),
+	'equipable':SLOTS_EQUIPABLE.HANDS,
+	'status':{'damage':1}
+}
+const WALL_WOODEN = {
+	'nome':"Muro de madeira",
+	'sprite_src':preload("res://assets/sprites/wooden_wall.png"),
+	'equipable':SLOTS_EQUIPABLE.HANDS,
+	'status':{'damage':1}
+}
