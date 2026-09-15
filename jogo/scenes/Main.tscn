@@ -6,18 +6,21 @@
 [ext_resource type="PackedScene" uid="uid://cxs42qhjb604a" path="res://scenes/systems/inventory.tscn" id="4_rarhs"]
 [ext_resource type="PackedScene" uid="uid://bunj55ugqcmjj" path="res://scenes/systems/work_tab.tscn" id="5_vcsgt"]
 
-[node name="Main" type="Node2D" unique_id=391582639]
+[node name="Main" type="Node2D" unique_id=391582639 node_paths=PackedStringArray("world", "hud")]
 script = ExtResource("1_0bbpv")
+world = NodePath("World")
+hud = NodePath("HUD")
 
 [node name="World" parent="." unique_id=1568017328 node_paths=PackedStringArray("hud") instance=ExtResource("1_elqb8")]
 hud = NodePath("../HUD")
 
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1363587318 node_paths=PackedStringArray("ui", "tabs", "inventory_ui", "workcraft")]
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1363587318 node_paths=PackedStringArray("ui", "tabs", "inventory_ui", "workcraft", "game_over_ui")]
 script = ExtResource("3_rarhs")
 ui = NodePath("CenterContainer")
 tabs = NodePath("CenterContainer/TabContainer")
 inventory_ui = NodePath("CenterContainer/TabContainer/Inventory/Inventory")
 workcraft = NodePath("CenterContainer/TabContainer/WorkCraft/WorkTab")
+game_over_ui = NodePath("GameOver")
 
 [node name="CenterContainer" type="CenterContainer" parent="HUD" unique_id=717558892]
 visible = false
@@ -59,4 +62,43 @@ metadata/_tab_index = 1
 custom_minimum_size = Vector2(324, 0)
 layout_mode = 2
 
+[node name="GameOver" type="ColorRect" parent="HUD" unique_id=1806490070]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.5019608)
+
+[node name="CenterContainer" type="CenterContainer" parent="HUD/GameOver" unique_id=993821530]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD/GameOver/CenterContainer" unique_id=1883784408]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="HUD/GameOver/CenterContainer/VBoxContainer" unique_id=1928892050]
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Game Over"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="HUD/GameOver/CenterContainer/VBoxContainer" unique_id=663076214]
+layout_mode = 2
+size_flags_vertical = 3
+alignment = 1
+
+[node name="Button" type="Button" parent="HUD/GameOver/CenterContainer/VBoxContainer/HBoxContainer" unique_id=1898622840]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 32
+text = "Restart"
+
 [connection signal="tab_changed" from="HUD/CenterContainer/TabContainer" to="HUD" method="_on_tab_container_tab_changed"]
+[connection signal="button_up" from="HUD/GameOver/CenterContainer/VBoxContainer/HBoxContainer/Button" to="." method="_on_restart_game"]

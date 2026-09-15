@@ -2,6 +2,7 @@ class_name CharacterControl extends Node
 
 signal hitted_on()
 signal placed_on()
+signal use_item()
 signal open_ui()
 
 func get_dir():
@@ -13,6 +14,8 @@ func get_action():
 		hitted_on.emit()
 	if Input.is_action_just_pressed("place") :
 		placed_on.emit()
+	if Input.is_action_just_pressed("user_item") :
+		use_item.emit()
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey:

@@ -28,8 +28,11 @@ shape = SubResource("RectangleShape2D_84k7j")
 
 [node name="Components" type="Node" parent="." unique_id=1171764846]
 
-[node name="StatusComponent" type="Node" parent="Components" unique_id=413137392]
+[node name="StatusComponent" type="Node" parent="Components" unique_id=413137392 node_paths=PackedStringArray("hungry_timer")]
 script = ExtResource("2_ows4w")
+hungry_timer = NodePath("HungryTimer")
+
+[node name="HungryTimer" type="Timer" parent="Components/StatusComponent" unique_id=1116202443]
 
 [node name="CharacterControlComponent" type="Node" parent="Components" unique_id=1439563166]
 script = ExtResource("3_4h6cm")
@@ -91,6 +94,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(1, 1, 1, 0)
 
+[connection signal="ready" from="Components/StatusComponent/HungryTimer" to="Components/StatusComponent" method="_on_hungry_timer_ready"]
 [connection signal="area_entered" from="PreviaPlaceable" to="PreviaPlaceable" method="_on_area_entered"]
 [connection signal="area_exited" from="PreviaPlaceable" to="PreviaPlaceable" method="_on_area_exited"]
 [connection signal="body_entered" from="PreviaPlaceable" to="PreviaPlaceable" method="_on_body_entered"]

@@ -1,5 +1,7 @@
 class_name Entity extends CharacterBody2D
 
+signal death
+
 const ENTITY_SCENE = preload("res://scenes/entities/Entity.tscn")
 const HUMAN_IDLE_SPRITE = preload("res://assets/sprites/human.png")
 
@@ -18,6 +20,7 @@ var dir
 func _ready() -> void:
 	control_component.hitted_on.connect(_on_target_hitted)
 	control_component.placed_on.connect(_on_place_block)
+	control_component.use_item.connect(_on_using_item)
 	status_component.status_full.connect(_on_status_full)
 	status_component.status_zero.connect(_on_status_zero)
 	inventory_component.equiped_placeable.connect(_on_placeable_equiped)
@@ -64,7 +67,8 @@ func _on_status_full(stts):
 
 #TODO: vida zerada, objeto de jogo deve morrer/quebrar
 func _on_status_zero(stts):
-	pass
+	if stts == Status.VIDA:
+		death.emit()
 
 func _on_target_hitted():
 	var target_hitted = ray_cast.get_collider()
@@ -79,12 +83,24 @@ func _on_place_block():
 	var block_item = inventory_component.get_item_to_place_on_world()
 	if block_item == null:
 		return
+	if not PlaceableRelations.RELATIONS.keys().has(block_item.ref):
+		return
 	var target_position = self.position
 	target_position.x += ray_cast.target_position.x
 	target_position.y += ray_cast.target_position.y
 	var block_ref = PlaceableRelations.RELATIONS[block_item.ref].placeable
 	var block = Block.create_block(block_ref,target_position,DropRelations.RELATIONS[block_ref])
 	get_parent().add_child(block)
+
+#TODO: code use item
+func _on_using_item():
+	#var item = inventory_component.get_item_equiped_on(inventory_component.primary_hand)
+	var effect = inventory_component.consum_item_on_hand(inventory_component.primary_hand)
+	if effect == null:
+		return
+	for k in effect:
+		var value = randi()%effect[k].max + effect[k].min
+		status_component.change_status(k,value)
 
 func _on_out_of_placeable():
 	previa_placeable.hide()
@@ -100,6 +116,9 @@ func _on_validate_area_placeable_blocked():
 
 func _on_validate_area_placeable_free():
 	can_place = true
+
+func _on_death():
+	self.queue_free()
 
 #TODO: fazer iventário para receber e exibir itens
 func store_item(item:Item):

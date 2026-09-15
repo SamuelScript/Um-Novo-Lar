@@ -43,3 +43,9 @@ func get_damage():
 
 func add_quantity(qtd):
 	metadados.quantity += qtd
+
+func is_consumable():
+	return ConsumableRelations.RELATIONS.keys().has(ref)
+
+func get_effect_by_consum():
+	return ConsumableRelations.RELATIONS[ref]

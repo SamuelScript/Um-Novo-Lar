@@ -1,14 +1,9 @@
-* Mostrar uma prévia da estrutura antes de colocar.
-* Validar se a posição permite construção.
-* Criar primeiras estruturas:
-	
-	* Parede
-	* Piso
+* Criar sistema de vida.
+* Criar sistema de fome.
+* Fazer a fome diminuir com o tempo.
+* Permitir recuperar fome usando comida do inventário.
+* Fazer a fome afetar o jogador quando chegar a zero.
+* Implementar morte do jogador ao chegar a 0 de vida.
+* Criar uma tela/estado simples de Game Over.
 
-* Criar o sistema de estruturas construíveis.
-* Criar o modo de construção do jogador.
-
-* Consumir os recursos necessários ao construir.
-* Permitir remover estruturas construídas.
-
-Ainda não precisamos de construções complexas, portas, móveis ou sistemas de decoração.
+Ainda não vamos adicionar inimigos. Isso fica para a próxima Sprint.

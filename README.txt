@@ -11,10 +11,11 @@ Este projeto foi pensado para um processo pessoal de desenvolvimento e aprendiza
 ✔ Sprint 2 - Resource and Inventory
 ✔ Sprint 3 - Craft
 ✔ Sprint 4 - Construção
+✔ Sprint 5 - Sobrevivência
 
 **Versão atual:**
 
-`0.5.0`
+`0.6.0`
 
 ## Tecnologias
 

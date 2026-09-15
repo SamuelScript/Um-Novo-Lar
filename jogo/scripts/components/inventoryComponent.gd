@@ -143,6 +143,16 @@ func get_item_equiped_on(slot:EQUIP_SLOTS):
 		return null
 	return iventario[equiped_itens[slot]]
 
+func consum_item_on_hand(slot:EQUIP_SLOTS):
+	if equiped_itens[slot] == null:
+		return null
+	var item = iventario[equiped_itens[slot]]
+	if item.is_consumable():
+		var effect = item.get_effect_by_consum()
+		if unstore_item(equiped_itens[slot],1):
+			return effect
+		
+
 func get_item_to_place_on_world():
 	if equiped_itens[secundary_hand] == null:
 		return null

@@ -41,6 +41,7 @@ func hide_inventory():
 		slot.queue_free()
 
 func change_slot_selected(new_slot:InventorySlot):
+	print(new_slot)
 	if slot_selected != null:
 		slot_selected.reset_state()
 	slot_selected = new_slot
@@ -55,6 +56,8 @@ func list_equipable_slots_item(item_equip_type : ItemDictionary.SLOTS_EQUIPABLE)
 
 #TODO: Logica de equipamentos
 func _on_slots_equipable_item_selected(index: int) -> void:
+	if slot_selected == null:
+		return
 	var item_text = item_slots_equipable.get_item_text(index)
 	#var slot_id = inventory_list.get_children().find(slot_selected)
 	if item_text == "-- none --" :

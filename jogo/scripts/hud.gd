@@ -4,12 +4,13 @@ class_name HUD extends CanvasLayer
 @export var tabs : TabContainer
 @export var inventory_ui : Inventory
 @export var workcraft : WorkCraft
-
+@export var game_over_ui : ColorRect
 var player : Entity
 var last_tab : int
 
 func connect_to_player(e:Entity):
 	player = e
+	player.death.connect(_on_death_player)
 	var player_control : CharacterControl = e.get_controler_node()
 	player_control.open_ui.connect(change_ui_visibility)
 
@@ -44,3 +45,10 @@ func _on_tab_container_tab_changed(tab: int) -> void:
 	elif get_content_tab(tab) is WorkCraft:
 		last_tab = tab
 		workcraft.show_recipes(player.get_inventario_node())
+
+func _on_death_player():
+	player._on_death()
+	game_over_ui.show()
+
+func hide_game_over_ui():
+	game_over_ui.hide()
